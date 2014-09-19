@@ -1,0 +1,23 @@
+[Paths]
+Prefix = /pas
+Headers = /pas/include/qt5
+Libraries = /pas/lib
+ArchData = /pas/lib
+Data = /pas/share
+Binaries = /pas/bin
+LibraryExecutables = /pas/lib/qt5/libexec
+Plugins = /pas/lib/qt5/plugins
+Imports = /pas/lib/qt5/imports
+Qml2Imports = /pas/lib/qt5/qml
+Translations = /pas/share/translations
+Documentation = /pas/share/doc
+Settings = /etc
+Examples = /pas/share/examples
+Tests = /pas/share/tests
+HostBinaries = /pas/bin/qt5
+HostData = @TargetSysrootDir@/usr/lib/qt5
+HostLibraries = @TargetSysrootDir@/usr/lib
+HostSpec = @HostSysrootDir@/usr/lib/qt5/mkspecs/linux-oe-g++
+TartgetSpec = @TargetSysrootDir@/usr/lib/qt5/mkspecs/linux-oe-g++
+ExternalHostBinaries = @HostSysrootDir@/usr/bin/qt5
+Sysroot = @TargetSysrootDir@
