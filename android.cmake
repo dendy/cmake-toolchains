@@ -4,7 +4,6 @@ function ( _android_init_toolchain )
 	set(_env_vars
 		ANDROID_SDK_ROOT
 		ANDROID_TOOLCHAIN_ROOT
-		ANDROID_JAVA_HOME
 	)
 
 	foreach ( _env_var ${_env_vars} )
@@ -122,7 +121,7 @@ unset( _compiler_flags )
 
 
 # linker flags
-set(_linker_flags "-Wl,--fix-cortex-a8 -lstdc++ -lsupc++ -lm -llog -landroid --sysroot=${Android_ENV_ANDROID_TOOLCHAIN_ROOT}/sysroot")
+set(_linker_flags "-Wl,--fix-cortex-a8 -lgnustl_shared -lm -llog -landroid --sysroot=${Android_ENV_ANDROID_TOOLCHAIN_ROOT}/sysroot")
 
 set(_no_undefined YES)
 if (_no_undefined)
