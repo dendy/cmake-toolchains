@@ -54,7 +54,7 @@ _setup_flags()
 # up libraries and tools from the native build machine
 set(CMAKE_FIND_ROOT_PATH "${TargetSysrootDir}" "${HostSysrootDir}")
 set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE ONLY)
-set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM ONLY)
+set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM BOTH)
 set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
 set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
 
