@@ -1,5 +1,5 @@
 
-function(qnx_init_toolchain)
+function(_qnx_toolchain_init)
 	# default target arch
 	set(_qnx_arch "armle-v7")
 
@@ -176,6 +176,8 @@ function(qnx_init_toolchain)
 		else()
 			set(CMAKE_DEPFILE_FLAGS_${_qnx_lang} "-MMD -MT <OBJECT> -MF <DEPFILE>" CACHE STRING "" FORCE)
 		endif()
+
+		set(CMAKE_${_qnx_lang}_FLAGS "${CMAKE_${_qnx_lang}_FLAGS} -Wno-psabi" PARENT_SCOPE)
 	endforeach()
 endfunction()
 
@@ -199,7 +201,7 @@ function(qnx_add_extra_sysroot_target SYSROOT_TARGET)
 endfunction()
 
 
-qnx_init_toolchain()
+_qnx_toolchain_init()
 
 
 set(CMAKE_C_COMPILE_OBJECT "<CMAKE_C_COMPILER> <DEFINES> <FLAGS> -o <OBJECT> -c <SOURCE>")
