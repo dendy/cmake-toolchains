@@ -18,11 +18,7 @@ function(_qnx_toolchain_init)
 
 	set(_env_var_is_mandatory_QNX_HOST YES)
 	set(_env_var_is_mandatory_QNX_TARGET YES)
-	if ( _qnx_use_qcc )
-		set(_env_var_is_mandatory_QNX_CONFIGURATION YES)
-	else()
-		set(_env_var_is_mandatory_QNX_CONFIGURATION NO)
-	endif()
+	set(_env_var_is_mandatory_QNX_CONFIGURATION NO)
 	set(_env_var_is_mandatory_QNXLM_LICENSE_FILE NO)
 
 	foreach ( _env_var ${_env_vars} )
