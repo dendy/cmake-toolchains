@@ -3,9 +3,9 @@ set(CMAKE_SYSTEM_NAME Darwin)
 set(CMAKE_SYSTEM_VERSION 1)
 set(CMAKE_SYSTEM_PROCESSOR x86)
 
-set(CMAKE_C_COMPILER   i386-apple-darwin15-clang   CACHE FILEPATH "" FORCE)
-set(CMAKE_CXX_COMPILER i386-apple-darwin15-clang++ CACHE FILEPATH "" FORCE)
-set(CMAKE_AR           i386-apple-darwin15-ar      CACHE FILEPATH "" FORCE)
+find_program(CMAKE_C_COMPILER   i386-apple-darwin15-clang)
+find_program(CMAKE_CXX_COMPILER i386-apple-darwin15-clang++)
+find_program(CMAKE_AR           i386-apple-darwin15-ar)
 
 set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
 set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY BOTH)
