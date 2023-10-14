@@ -49,10 +49,14 @@ function(__setup_toolchain)
 	# up libraries and tools from the native build machine
 	set(CMAKE_FIND_ROOT_PATH "${target_sysroot}" "${host_sysroot}" PARENT_SCOPE)
 	set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE ONLY PARENT_SCOPE)
-	set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM BOTH PARENT_SCOPE)
+	set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM ONLY PARENT_SCOPE)
 	set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY PARENT_SCOPE)
 	set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY PARENT_SCOPE)
-	set(CMAKE_PROGRAM_PATH "/")
+	set(CMAKE_PROGRAM_PATH "${host_sysroot}/usr")
+
+	# required for pkg-config to properly locate .pc files and return variables relative to the target sysroot
+	set(CMAKE_PREFIX_PATH "${target_sysroot}/usr" PARENT_SCOPE)
+	set(PKG_CONFIG_ARGN "--define-variable=prefix=${target_sysroot}/usr" CACHE STRING "Arguments to supply to pkg-config" FORCE)
 
 	# extend list of cmake modules
 	set(module_path CMAKE_MODULE_PATH "${target_sysroot}/usr/share/cmake/Modules/")
