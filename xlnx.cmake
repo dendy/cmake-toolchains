@@ -3,23 +3,40 @@ set(CMAKE_SYSTEM_NAME Linux)
 set(CMAKE_SYSTEM_PROCESSOR aarch64)
 
 set(XLNX_SDK "" CACHE PATH "")
+set(XLNX_RECIPE "" CACHE PATH "")
 
 function(__setup_toolchain)
-	set(sdk_dir "$ENV{XLNX_SDK}")
+	set(sdk_dir    "$ENV{XLNX_SDK}")
+	set(recipe_dir "$ENV{XLNX_RECIPE}")
 	if (sdk_dir)
 		set(XLNX_SDK "${sdk_dir}" CACHE PATH "" FORCE)
 	endif()
-	if (NOT XLNX_SDK)
+	if (recipe_dir)
+		set(XLNX_RECIPE "${recipe_dir}" CACHE PATH "" FORCE)
+	endif()
+	if (XLNX_SDK AND XLNX_RECIPE)
+		message(FATAL_ERROR "XLNX_SDK and XLNX_RECIPE are mutually exclusive")
+	endif()
+	if (NOT XLNX_SDK AND NOT XLNX_RECIPE)
 		message(FATAL_ERROR
-			"Specify path to the PetaLinux BSP SDK in environment variable: XLNX_SDK=/path/to/petalinux/bsp/images/linux/sdk\n"
-			"To build PetaLinux SDK:\n"
+			"Specify path to the PetaLinux BSP SDK or recipe work dir in environment variable:\n"
+			"    XLNX_SDK=/path/to/petalinux/bsp/images/linux/sdk\n"
+			"    or\n"
+			"    XLNX_RECIPE=/path/to/petalinux/bsp/build/tmp/work/cortexa72-cortexa53-xilinx-linux/myproject/1.0-r0\n"
+			"NOTE: To build PetaLinux SDK:\n"
 			"    petalinux-build --sdk\n"
 			"    petalinux-package --sysroot\n"
 		)
 	endif()
 
-	set(host_sysroot   "${XLNX_SDK}/sysroots/x86_64-petalinux-linux")
-	set(target_sysroot "${XLNX_SDK}/sysroots/cortexa72-cortexa53-xilinx-linux")
+	if (XLNX_SDK)
+		set(host_sysroot   "${XLNX_SDK}/sysroots/x86_64-petalinux-linux")
+		set(target_sysroot "${XLNX_SDK}/sysroots/cortexa72-cortexa53-xilinx-linux")
+	endif()
+	if (XLNX_RECIPE)
+		set(host_sysroot   "${XLNX_RECIPE}/recipe-sysroot-native")
+		set(target_sysroot "${XLNX_RECIPE}/recipe-sysroot")
+	endif()
 	set(toolchain_prefix "${host_sysroot}/usr/bin/aarch64-xilinx-linux/aarch64-xilinx-linux-")
 
 	set(CMAKE_C_COMPILER   "${toolchain_prefix}gcc" PARENT_SCOPE)
