@@ -29,6 +29,15 @@ function(__setup_toolchain)
 		)
 	endif()
 
+	# re export env variables for the CMake test subproject, which are configured at build time,
+	# when no cache variables present
+	if (XLNX_SDK)
+		set(ENV{XLNX_SDK} "${XLNX_SDK}")
+	endif()
+	if (XLNX_RECIPE)
+		set(ENV{XLNX_RECIPE} "${XLNX_RECIPE}")
+	endif()
+
 	if (XLNX_SDK)
 		set(host_sysroot   "${XLNX_SDK}/sysroots/x86_64-petalinux-linux")
 		set(target_sysroot "${XLNX_SDK}/sysroots/cortexa72-cortexa53-xilinx-linux")
@@ -37,6 +46,7 @@ function(__setup_toolchain)
 		set(host_sysroot   "${XLNX_RECIPE}/recipe-sysroot-native")
 		set(target_sysroot "${XLNX_RECIPE}/recipe-sysroot")
 	endif()
+
 	set(toolchain_prefix "${host_sysroot}/usr/bin/aarch64-xilinx-linux/aarch64-xilinx-linux-")
 
 	set(CMAKE_C_COMPILER   "${toolchain_prefix}gcc" PARENT_SCOPE)
