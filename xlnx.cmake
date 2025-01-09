@@ -67,9 +67,6 @@ function(__setup_toolchain)
 		-mcpu=cortex-a72.cortex-a53
 		-march=armv8-a+crc
 		-fstack-protector-strong
-		-Wformat
-		-Wformat-security
-		-Werror=format-security
 		--sysroot=${target_sysroot}
 		-pipe
 		-feliminate-unused-debug-types
