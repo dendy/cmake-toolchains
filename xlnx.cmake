@@ -81,11 +81,20 @@ function(__xlnx_setup_toolchain)
 	set(CMAKE_CXX_COMPILER "${toolchain_prefix}g++" PARENT_SCOPE)
 	set(CMAKE_ASM_COMPILER "${toolchain_prefix}gcc" PARENT_SCOPE)
 
-	set(CMAKE_AR "${toolchain_prefix}gcc-ar" CACHE PATH "")
+	set(CMAKE_ADDR2LINE "${toolchain_prefix}addr2line" CACHE FILEPATH "")
+	set(CMAKE_AR        "${toolchain_prefix}gcc-ar"    CACHE FILEPATH "")
+	set(CMAKE_LINKER    "${toolchain_prefix}ld"        CACHE FILEPATH "")
+	set(CMAKE_NM        "${toolchain_prefix}nm"        CACHE FILEPATH "")
+	set(CMAKE_OBJCOPY   "${toolchain_prefix}objcopy"   CACHE FILEPATH "")
+	set(CMAKE_OBJDUMP   "${toolchain_prefix}objdump"   CACHE FILEPATH "")
+	set(CMAKE_RANLIB    "${toolchain_prefix}ranlib"    CACHE FILEPATH "")
+	set(CMAKE_READELF   "${toolchain_prefix}readelf"   CACHE FILEPATH "")
+	set(CMAKE_STRIP     "${toolchain_prefix}strip"     CACHE FILEPATH "")
 
 	# only search in the paths provided so cmake doesnt pick
 	# up libraries and tools from the native build machine
 	set(CMAKE_FIND_ROOT_PATH "${target_sysroot}" "${host_sysroot}" PARENT_SCOPE)
+#	set(CMAKE_FIND_ROOT_PATH "${target_sysroot}" PARENT_SCOPE)
 	set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE ONLY PARENT_SCOPE)
 	set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM ONLY PARENT_SCOPE)
 	set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY PARENT_SCOPE)
