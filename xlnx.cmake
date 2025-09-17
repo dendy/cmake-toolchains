@@ -93,13 +93,12 @@ function(__xlnx_setup_toolchain)
 
 	# only search in the paths provided so cmake doesnt pick
 	# up libraries and tools from the native build machine
-	set(CMAKE_FIND_ROOT_PATH "${target_sysroot}" "${host_sysroot}" PARENT_SCOPE)
-#	set(CMAKE_FIND_ROOT_PATH "${target_sysroot}" PARENT_SCOPE)
+	set(CMAKE_FIND_ROOT_PATH "${target_sysroot}" PARENT_SCOPE)
 	set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE ONLY PARENT_SCOPE)
-	set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM ONLY PARENT_SCOPE)
+	set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER PARENT_SCOPE)
 	set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY PARENT_SCOPE)
 	set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY PARENT_SCOPE)
-	set(CMAKE_PROGRAM_PATH "${host_sysroot}/usr")
+	set(CMAKE_FIND_USE_CMAKE_PATH NO PARENT_SCOPE)
 
 	# required for pkg-config to properly locate .pc files and return variables relative to the target sysroot
 	set(CMAKE_PREFIX_PATH "${target_sysroot}/usr" PARENT_SCOPE)
